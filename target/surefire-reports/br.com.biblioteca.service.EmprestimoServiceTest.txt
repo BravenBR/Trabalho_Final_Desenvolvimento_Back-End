@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: br.com.biblioteca.service.EmprestimoServiceTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.852 s -- in br.com.biblioteca.service.EmprestimoServiceTest

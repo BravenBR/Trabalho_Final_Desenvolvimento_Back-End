@@ -1,0 +1,613 @@
+{
+  "info": {
+    "name": "Biblioteca DBE API",
+    "description": "Colecao para demonstrar a API REST de biblioteca no trabalho final de DBE.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "autorId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoriaId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "membroId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "livro1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "livro2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "livro3Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "livro4Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emprestimo1Id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Criar autor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"autorId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\":\"Machado de Assis\",\"nacionalidade\":\"Brasileira\",\"dataNascimento\":\"1839-06-21\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/autores",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "autores"
+          ]
+        }
+      }
+    },
+    {
+      "name": "02 - Criar categoria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"categoriaId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\":\"Romance {{$timestamp}}\",\"descricao\":\"Livros de romance e literatura brasileira\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categorias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categorias"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - Criar membro",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"membroId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nome\":\"Ana Silva\",\"email\":\"ana.silva.{{$timestamp}}@email.com\",\"telefone\":\"(11) 99999-0000\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/membros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "membros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 - Criar livro 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"livro1Id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\":\"Dom Casmurro\",\"isbn\":\"ISBN-1-{{$timestamp}}\",\"anoPublicacao\":1899,\"autorId\":{{autorId}},\"categoriaId\":{{categoriaId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/livros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "livros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 - Criar livro 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"livro2Id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\":\"Memorias Postumas de Bras Cubas\",\"isbn\":\"ISBN-2-{{$timestamp}}\",\"anoPublicacao\":1881,\"autorId\":{{autorId}},\"categoriaId\":{{categoriaId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/livros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "livros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - Criar livro 3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"livro3Id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\":\"Quincas Borba\",\"isbn\":\"ISBN-3-{{$timestamp}}\",\"anoPublicacao\":1891,\"autorId\":{{autorId}},\"categoriaId\":{{categoriaId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/livros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "livros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "07 - Criar livro 4",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"livro4Id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"titulo\":\"Esaú e Jacó\",\"isbn\":\"ISBN-4-{{$timestamp}}\",\"anoPublicacao\":1904,\"autorId\":{{autorId}},\"categoriaId\":{{categoriaId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/livros",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "livros"
+          ]
+        }
+      }
+    },
+    {
+      "name": "08 - Realizar emprestimo do livro 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set(\"emprestimo1Id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livroId\":{{livro1Id}},\"membroId\":{{membroId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 - Tentar emprestar livro 1 novamente (erro 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livroId\":{{livro1Id}},\"membroId\":{{membroId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 - Realizar emprestimo do livro 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livroId\":{{livro2Id}},\"membroId\":{{membroId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 - Realizar emprestimo do livro 3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livroId\":{{livro3Id}},\"membroId\":{{membroId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "12 - Tentar quarto emprestimo ativo (erro 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"livroId\":{{livro4Id}},\"membroId\":{{membroId}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 - Devolver emprestimo 1 (sucesso 204)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos/{{emprestimo1Id}}/devolver",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos",
+            "{{emprestimo1Id}}",
+            "devolver"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 - Listar emprestimos ativos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/emprestimos/ativos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "emprestimos",
+            "ativos"
+          ]
+        }
+      }
+    }
+  ]
+}
